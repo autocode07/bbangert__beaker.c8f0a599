@@ -176,10 +176,7 @@ class SyncDict(object):
         self.mutex.acquire()
         try:
             try:
-                if key in self.dict:
-                    return self.dict[key]
-                else:
-                    return self._create(key, createfunc, *args, **kwargs)
+                pass
             except KeyError:
                 return self._create(key, createfunc, *args, **kwargs)
         finally:
