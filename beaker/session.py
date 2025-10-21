@@ -236,9 +236,9 @@ class Session(dict):
         elif self.data_serializer == 'pickle':
             self.serializer = util.PickleSerializer()
         elif isinstance(self.data_serializer, string_type):
-            raise BeakerException('Invalid value for data_serializer: %s' % data_serializer)
-        else:
             self.serializer = data_serializer
+        else:
+            raise BeakerException('Invalid value for data_serializer: %s' % data_serializer)
 
     def has_key(self, name):
         return name in self
